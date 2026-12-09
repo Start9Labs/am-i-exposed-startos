@@ -23,6 +23,8 @@ Am I Exposed? requires two dependencies — install and start each before launch
 
 Paste an address, xpub, descriptor or transaction id into the scanner to see what an outside observer could infer about it. You can also analyze a PSBT or signed transaction before sending it. Explore the transaction flow and graph, or use wallet scans for coin selection advice and BIP329 labels. Saving a wallet in your browser is optional.
 
+For a supported single-signature wallet, choose **Create transaction** in the Coin Selection Advisor. Review the plan, export a PSBT as an animated QR code, file, or copied text, then sign it in a compatible wallet. Import the signed PSBT and the app checks that it matches the plan before offering to broadcast.
+
 The app detects the network of your Mempool service: mainnet, signet and testnet4 are supported. Testnet3 and regtest are reported as unsupported. If you choose to broadcast a signed transaction, it is sent through your Mempool; analysis alone does not broadcast it.
 
 Results that link to **View on local mempool** open your own Mempool service — using its public address if you have one set up, otherwise its `.local` address (reachable from your home network).

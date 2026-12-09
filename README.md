@@ -69,7 +69,7 @@ Both subcontainers are configured this way:
 | Variable                                 | Subcontainer | Value                                                    |
 | ---------------------------------------- | ------------ | -------------------------------------------------------- |
 | `PORT`, `TOR_PROXY_IP`, `TOR_PROXY_PORT` | `tor-proxy`  | The proxy's HTTP port and Tor's SOCKS bridge IP and port |
-| `APP_MEMPOOL_IP`, `APP_MEMPOOL_PORT`     | `main`       | Mempool's web UI, split out of its bridge address        |
+| `APP_MEMPOOL_IP`, `APP_MEMPOOL_PORT`     | `main`       | Mempool's web UI bridge host and port                    |
 | `APP_TOR_PROXY_IP`, `APP_TOR_PROXY_PORT` | `main`       | The proxy, on loopback inside the service                |
 | `APP_MEMPOOL_EXTERNAL_URL`               | `main`       | A browser-reachable address for Mempool — see below      |
 | `APP_MEMPOOL_HIDDEN_SERVICE`             | `main`       | Always empty; the onion variant is not used              |
@@ -78,7 +78,7 @@ Both subcontainers are configured this way:
 
 ## Dependencies
 
-Two, both required, and each is required in the strong sense: the service will not run without them.
+Two, both required. Only Mempool gates startup.
 
 | Dependency | Kind      | Health check | Mounts | Why                                                            |
 | ---------- | --------- | ------------ | ------ | -------------------------------------------------------------- |
@@ -105,7 +105,7 @@ Nginx forwards `/tor-proxy/` to the sidecar on loopback. The upstream proxy owns
 
 Nothing is generated, asked, or bootstrapped at install, and no task is raised. There is one ordering constraint, and it comes from the dependency gate rather than from setup: **Mempool must be installed and running, with its web UI healthy, before this service will start.** Until then the service holds rather than starting into an error state.
 
-Tor must be installed and running too, but it is not gated the same way: its address resolves to a fixed fallback port, so a missing Tor surfaces as external lookups failing rather than as a service that will not start.
+Without Tor, the proxy dials the fallback SOCKS port and external lookups fail. Installing or removing Tor without changing the port does not restart the analyzer.
 
 ## Actions
 

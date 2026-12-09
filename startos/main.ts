@@ -1,3 +1,4 @@
+import { utils } from '@start9labs/start-sdk'
 import {
   mainHostId as mempoolHostId,
   uiPort as mempoolUiPort,
@@ -43,7 +44,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   if (!mempoolBridge) {
     throw new Error('Waiting for Mempool to be reachable')
   }
-  const [mempoolIp, mempoolPort] = mempoolBridge.split(':')
+  const [mempoolHost, mempoolPort] = mempoolBridge.split(':')
 
   // The upstream UI also links out to Mempool via a public-facing URL
   // (APP_MEMPOOL_EXTERNAL_URL) — a public domain, then a public IP, then the
@@ -68,20 +69,20 @@ export const main = sdk.setupMain(async ({ effects }) => {
     })
     .const()
 
-  // Tor's SOCKS proxy over the bridge, handed to the tor-proxy sidecar as
-  // TOR_PROXY_IP/TOR_PROXY_PORT. With the 9050 fallback the resolved address stays constant across
-  // tor install/update/uninstall, so this `.const()` never restarts on tor
-  // churn; a dead bridge address is just connection-refused, so routing
-  // Chainalysis lookups through it is always safe.
-  const torSocks = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: 'tor',
-      hostId: socksHostId,
-      internalPort: socksPort,
-      fallbackPort: socksPort,
-    })
-    .const()
-  const [torIp, torPort] = torSocks.split(':')
+  // Tor presence alone must not restart the service.
+  const torPort = await utils.Watchable.combine(
+    effects,
+    [
+      sdk.host.getBridgeAddress(effects, {
+        packageId: 'tor',
+        hostId: socksHostId,
+        internalPort: socksPort,
+        fallbackPort: socksPort,
+      }),
+    ],
+    ([address]) => new URL(`socks5://${address}`).port,
+  ).const()
+  const torHost = await sdk.getOsIp(effects)
 
   return sdk.Daemons.of(effects)
     .addDaemon('tor-proxy', {
@@ -95,7 +96,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         command: sdk.useEntrypoint(),
         env: {
           PORT: String(torProxyPort),
-          TOR_PROXY_IP: torIp,
+          TOR_PROXY_IP: torHost,
           TOR_PROXY_PORT: torPort,
         },
       },
@@ -114,7 +115,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         effects,
         { imageId: 'main' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'main',
+          volume: sdk.volumes.main,
           subpath: null,
           mountpoint: '/data',
           readonly: false,
@@ -124,7 +125,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       exec: {
         command: sdk.useEntrypoint(),
         env: {
-          APP_MEMPOOL_IP: mempoolIp,
+          APP_MEMPOOL_IP: mempoolHost,
           APP_MEMPOOL_PORT: mempoolPort,
           APP_TOR_PROXY_IP: '127.0.0.1',
           APP_TOR_PROXY_PORT: String(torProxyPort),
