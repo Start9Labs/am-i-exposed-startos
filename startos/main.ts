@@ -43,7 +43,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   if (!mempoolBridge) {
     throw new Error('Waiting for Mempool to be reachable')
   }
-  const [mempoolIp, mempoolPort] = mempoolBridge.split(':')
+  const [mempoolHost, mempoolPort] = mempoolBridge.split(':')
 
   // The upstream UI also links out to Mempool via a public-facing URL
   // (APP_MEMPOOL_EXTERNAL_URL) — a public domain, then a public IP, then the
@@ -81,7 +81,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       fallbackPort: socksPort,
     })
     .const()
-  const [torIp, torPort] = torSocks.split(':')
+  const [torHost, torPort] = torSocks.split(':')
 
   return sdk.Daemons.of(effects)
     .addDaemon('tor-proxy', {
@@ -95,7 +95,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         command: sdk.useEntrypoint(),
         env: {
           PORT: String(torProxyPort),
-          TOR_PROXY_IP: torIp,
+          TOR_PROXY_IP: torHost,
           TOR_PROXY_PORT: torPort,
         },
       },
@@ -114,7 +114,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         effects,
         { imageId: 'main' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'main',
+          volume: sdk.volumes.main,
           subpath: null,
           mountpoint: '/data',
           readonly: false,
@@ -124,7 +124,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       exec: {
         command: sdk.useEntrypoint(),
         env: {
-          APP_MEMPOOL_IP: mempoolIp,
+          APP_MEMPOOL_IP: mempoolHost,
           APP_MEMPOOL_PORT: mempoolPort,
           APP_TOR_PROXY_IP: '127.0.0.1',
           APP_TOR_PROXY_PORT: String(torProxyPort),

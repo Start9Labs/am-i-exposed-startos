@@ -66,11 +66,11 @@ None. The package writes no configuration file: everything it needs to tell the 
 
 Both subcontainers are configured this way:
 
-| Variable                                 | Subcontainer | Value                                                    |
-| ---------------------------------------- | ------------ | -------------------------------------------------------- |
-| `PORT`, `TOR_PROXY_IP`, `TOR_PROXY_PORT` | `tor-proxy`  | The proxy's HTTP port and Tor's SOCKS bridge IP and port |
-| `APP_MEMPOOL_IP`, `APP_MEMPOOL_PORT`     | `main`       | Mempool's web UI, split out of its bridge address        |
-| `APP_TOR_PROXY_IP`, `APP_TOR_PROXY_PORT` | `main`       | The proxy, on loopback inside the service                |
+| Variable                                 | Subcontainer | Value                                                      |
+| ---------------------------------------- | ------------ | ---------------------------------------------------------- |
+| `PORT`, `TOR_PROXY_IP`, `TOR_PROXY_PORT` | `tor-proxy`  | The proxy's HTTP port and Tor's SOCKS bridge host and port |
+| `APP_MEMPOOL_IP`, `APP_MEMPOOL_PORT`     | `main`       | Mempool's web UI, split out of its bridge address          |
+| `APP_TOR_PROXY_IP`, `APP_TOR_PROXY_PORT` | `main`       | The proxy, on loopback inside the service                  |
 | `APP_MEMPOOL_EXTERNAL_URL`               | `main`       | A browser-reachable address for Mempool — see below      |
 | `APP_MEMPOOL_HIDDEN_SERVICE`             | `main`       | Always empty; the onion variant is not used              |
 
