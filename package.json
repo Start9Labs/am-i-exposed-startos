@@ -1,7 +1,7 @@
 {
   "name": "am-i-exposed-startos",
   "dependencies": {
-    "@start9labs/start-sdk": "5.0.0",
+    "@start9labs/start-sdk": "5.0.1",
     "mempool-startos": "github:Start9Labs/mempool-startos#next",
     "tor-startos": "github:Start9Labs/tor-startos#next"
   },
