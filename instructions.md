@@ -25,7 +25,11 @@ Paste an address, xpub, descriptor or transaction id into the scanner to see wha
 
 For a supported single-signature wallet, choose **Create transaction** in the Coin Selection Advisor. Review the plan, export a PSBT as an animated QR code, file, or copied text, then sign it in a compatible wallet. Import the signed PSBT and the app checks that it matches the plan before offering to broadcast.
 
-The app detects the network of your Mempool service: mainnet, signet and testnet4 are supported. Testnet3 and regtest are reported as unsupported. If you choose to broadcast a signed transaction, it is sent through your Mempool; analysis alone does not broadcast it.
+The app detects the network of your Mempool service: mainnet, signet and testnet4 are supported. Testnet3 and regtest are reported as unsupported. Manual broadcasts go through your Mempool; analysis alone does not broadcast anything.
+
+Use **Wallets → Connect a wallet** to import a watch-only wallet from an export file or animated QR code. A supported single-signature wallet can show its next unused address under **Receive**.
+
+**Payjoin receiving** is experimental; try it on testnet4 or signet first. The browser contacts a third-party relay without using the bundled Tor proxy and may fetch directory keys from GitHub. Keep the wallet open while receiving. If Payjoin cannot complete after the app validates the sender’s payment, the app can broadcast the sender’s original transaction through your Mempool without a separate broadcast confirmation.
 
 Results that link to **View on local mempool** open your own Mempool service — using its public address if you have one set up, otherwise its `.local` address (reachable from your home network).
 
@@ -37,4 +41,4 @@ Chainalysis checks and opt-in CoinJoin service checks also use Tor and fail if T
 
 Analysis settings, bookmarks, saved graphs, wallets and labels stay in your browser and are not included in the service backup. In the app's settings, use **Workspace → Export** to save a separate browser-data backup, choosing whether to include wallet bookmarks, saved wallet scans and settings. Use **Import** to restore it. Password protection is enabled by default; keep the password safe, as it cannot be recovered.
 
-You can also enable **Lock saved wallet keys with a password** in Workspace settings. This protects saved xpubs/descriptors, not all browser data or the device itself. Open the app through trusted HTTPS for encrypted backups and wallet locking; these features require a secure browser context.
+When you choose to keep a wallet in the connection wizard, password encryption is selected by default. Manage it under **Lock saved wallets with a password** in Workspace settings. The lock protects saved wallet data, not all browser data or the device itself. Open the app through trusted HTTPS for encrypted backups and wallet locking; these features require a secure browser context.
