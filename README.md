@@ -99,7 +99,7 @@ One interface. Nothing is exported for dependent services, and the Tor proxy is 
 
 The port is bound on the `ui-multi` MultiHost and is not masked. Nginx forwards `/api/` to Mempool's web UI over the bridge, including both manual transaction broadcasts and Payjoin receive fallback broadcasts. `/api/local-info` supplies the browser-facing Mempool URL; the app detects the backend's network through `/api/block-height/0` without a package-provided network hint.
 
-Nginx forwards `/tor-proxy/` to the sidecar on loopback. The upstream proxy owns the allowlisted `/svc/` routes for CoinJoin attribution, Whirlpool/WabiSabi statistics and P2P market data, including Tor-routed Nostr relay snapshots, plus the Chainalysis address route. It prefers service onion endpoints when the upstream registry lists them, uses SOCKS-side DNS and has no direct-connection fallback. In contrast, the browser sends Payjoin relay requests and any directory-key refresh from GitHub directly, without using `/tor-proxy/`.
+Nginx forwards `/tor-proxy/` to the sidecar on loopback. The upstream proxy owns the allowlisted `/svc/` routes for CoinJoin attribution, Whirlpool/WabiSabi statistics, Payjoin v2 aggregate metrics, P2P market data (including Nostr relay snapshots), and Chainalysis address checks. It prefers service onion endpoints when the upstream registry lists them, uses SOCKS-side DNS and has no direct-connection fallback. The Payjoin metrics queries carry no address, transaction or wallet data. For Payjoin receiving, the browser contacts the relay and fetches any directory keys from GitHub directly, without using `/tor-proxy/`.
 
 ## Installation and First-Run Flow
 
