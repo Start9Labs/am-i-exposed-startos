@@ -33,7 +33,7 @@ Use **Wallets → Connect a wallet** to import a watch-only wallet from an expor
 
 Results that link to **View on local mempool** open your own Mempool service — using its public address if you have one set up, otherwise its `.local` address (reachable from your home network).
 
-The **Observatory** shows Whirlpool activity, WabiSabi coordinator statistics and a live flow map, plus P2P market offers from RoboSats, Mostro and HodlHodl. Its data is fetched from external sources through Tor. Links to those sources open outside the app.
+The **Observatory** opens on an overview of its tabs: Whirlpool activity, WabiSabi coordinator statistics and a live flow map, weekly Payjoin v2 usage reported by public relays, and P2P market offers from RoboSats, Mostro and HodlHodl. Its data is fetched from external sources through Tor. Links to those sources open outside the app.
 
 Chainalysis checks and opt-in CoinJoin service checks also use Tor and fail if Tor is unavailable. Service checks send transaction IDs to the selected external services through Tor.
 
